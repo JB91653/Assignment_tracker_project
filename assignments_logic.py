@@ -22,7 +22,7 @@ class Assignments(QtWidgets.QMainWindow, Ui_Assignments):
     assignment_added = QtCore.pyqtSignal(dict)
     assignment_modified = QtCore.pyqtSignal(dict)
     assignment_deleted = QtCore.pyqtSignal(dict)
-    assignment_record_window_closed = QtCore.pyqtSignal()
+    assignment_window_closed = QtCore.pyqtSignal()
 
     def __init__(self, courses_dictionary) -> None:
         super().__init__()
@@ -69,7 +69,7 @@ class Assignments(QtWidgets.QMainWindow, Ui_Assignments):
         This function checks for the user interface to close and sends a signal to the main program to update the window open tracking variable.
         :param event: Window closed for any reason.
         """
-        self.assignment_record_window_closed.emit()
+        self.assignment_window_closed.emit()
         event.accept()
 
     # Hides error message labels for initial window setup.

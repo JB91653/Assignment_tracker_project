@@ -21,7 +21,7 @@ class Courses(QtWidgets.QMainWindow, Ui_Courses):
     course_modified = QtCore.pyqtSignal(dict)
     course_deleted = QtCore.pyqtSignal(dict)
     activate_menu = QtCore.pyqtSignal(bool)
-    course_record_window_closed = QtCore.pyqtSignal()
+    courses_window_closed = QtCore.pyqtSignal()
 
     def __init__(self):
         super().__init__()
@@ -68,7 +68,7 @@ class Courses(QtWidgets.QMainWindow, Ui_Courses):
         This function checks for the user interface to close and sends a signal to the main program to update the window open tracking variable.
         :param event: Window closed for any reason.
         """
-        self.course_record_window_closed.emit()
+        self.courses_window_closed.emit()
         event.accept()
 
     def initial_hide(self) -> None:

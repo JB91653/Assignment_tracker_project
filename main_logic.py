@@ -245,6 +245,7 @@ class Logic(QtWidgets.QMainWindow, Ui_Assignment_Tracker):
             self.assignments_window = Assignments(self.courses_dictionary)
             self.assignments_window_open = True
             self.assignments_window.show()
+            self.assignments_window.assignment_window_closed.connect(self.assignments_window_closed)
         else:
             self.assignments_window.raise_()
             self.assignments_window.activateWindow()
@@ -255,6 +256,7 @@ class Logic(QtWidgets.QMainWindow, Ui_Assignment_Tracker):
 
             self.courses_window.activate_menu.connect(self.activate_menu)
             self.courses_window.course_added.connect(self.course_added)
+            self.courses_window.courses_window_closed.connect(self.courses_window_closed)
 
             self.courses_window_open = True
             self.courses_window.show()
@@ -268,6 +270,7 @@ class Logic(QtWidgets.QMainWindow, Ui_Assignment_Tracker):
 
             self.semester_window.semester_info.connect(self.semester_saved)
             self.semester_window.window_title.connect(self.update_window_title)
+            self.semester_window.semester_window_closed.connect(self.semester_window_closed)
 
             self.semester_window_open = True
             self.semester_window.show()
