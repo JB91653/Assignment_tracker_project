@@ -120,13 +120,15 @@ class Assignments(QtWidgets.QMainWindow, Ui_Assignments):
             due_date = raw_date.toString('yyyy-MM-dd')
 
             new_assignment: Assignment_Record = {
-                'course id': self.comboBox_add_assignment_course.currentIndex() + 1,
+                'course id': int(str(self.comboBox_add_assignment_course.currentIndex().split(" - ", 1)[0])) + 1,
                 'assignment id': int(self.assignment_id),
                 'assignment name': self.lineEdit_add_assignment_name.text().strip(),
                 'due date': due_date,
                 'assignment active status': True,
                 'assignment completion status': False,
             }
+
+            print(new_assignment)
 
             self.comboBox_add_assignment_course.setCurrentIndex(0)
             self.lineEdit_add_assignment_name.clear()

@@ -10,7 +10,7 @@ from courses_logic import Courses
 from semester_logic import Semester
 from assignments_logic import Assignments
 
-
+# Assignment Tracker v1.0
 
 class Logic(QtWidgets.QMainWindow, Ui_Assignment_Tracker):
     def __init__(self):
@@ -72,7 +72,8 @@ class Logic(QtWidgets.QMainWindow, Ui_Assignment_Tracker):
 
         self.main_semester_database = {}
 
-        num_courses = 0
+        self.num_courses = 0
+        self.max_course_id = 0
 
         # Assignment database.
         # self.assignment_dictionary = {}
@@ -118,18 +119,16 @@ class Logic(QtWidgets.QMainWindow, Ui_Assignment_Tracker):
         try:
             with open(self.course_assignments_csv_file_name, "x", newline="", encoding="utf-8") as csv_read_file:
 
-                csv_read_semester_data = csv.writer(csv_read_file, delimiter=",")
+                csv_read_semester_data = csv.reader(csv_read_file, delimiter=",")
 
-                csv_read_semester_data.writerow([self.course_assignments_csv_file_name])
-                csv_read_semester_data.writerow(course_dict_keys)
+                # csv_read_semester_data.writerow(course_dict_keys)
 
                 for course in self.courses_dictionary.values():
                     row = [course[key] for key in course_dict_keys]
-                    csv_read_semester_data.writerow(row)
+                    # csv_read_semester_data.writerow(row)
 
 
         except FileExistsError:
-            print(self.main_semester_database)
             with open(self.course_assignments_csv_file_name, "r", newline="", encoding="utf-8") as csv_read_file:
 
                 csv_read_semester_data = csv.reader(csv_read_file, delimiter=",")
@@ -153,9 +152,7 @@ class Logic(QtWidgets.QMainWindow, Ui_Assignment_Tracker):
                     course['course assignments'] = ast.literal_eval(course_assignments) if course_assignments else {}
 
                 for course in self.courses_dictionary:
-                    print(course)
                     self.main_semester_database['courses'][course] = self.courses_dictionary[course]
-                    print(self.main_semester_database)
             # CSV file setup
             # Header = Fall 2027 Assignment Tracker
             # 'semester info','semester','semester start date','semester end date'
@@ -164,7 +161,6 @@ class Logic(QtWidgets.QMainWindow, Ui_Assignment_Tracker):
 
             # for assignment in csv_reader:
             #     self.main_semester_database['assignments']['course'] assignment
-                print(self.main_semester_database)
                 # print(self.main_semester_database['courses'])
                 # if self.main_semester_database['courses'] == {}:
                 #    pass
@@ -183,6 +179,7 @@ class Logic(QtWidgets.QMainWindow, Ui_Assignment_Tracker):
         self.semester_window.window_title.connect(self.read_assignment_tracker_data)
 
     def course_added(self, course_info: dict[str, str]) -> None:
+        self.num_courses += 1
         course_info = course_info
         course_id = course_info['course id']
         self.courses_dictionary[course_id] = course_info
@@ -211,8 +208,6 @@ class Logic(QtWidgets.QMainWindow, Ui_Assignment_Tracker):
         This function writes the student database to a csv file.
         """
 
-        student_dict_keys = ['student id', 'first name', 'last name', 'birthdate', 'grade level',
-                     'gender', 'notes', 'status', 'grades']
         course_dict_keys = ['course id', 'course name', 'course assignments']
 
         # Header = Fall 2027 Assignment Tracker
@@ -250,9 +245,9 @@ class Logic(QtWidgets.QMainWindow, Ui_Assignment_Tracker):
             self.assignments_window.raise_()
             self.assignments_window.activateWindow()
 
-    def courses(self):
+    def courses(self) -> None:
         if self.courses_window_open == False:
-            self.courses_window = Courses()
+            self.courses_window = Courses(self.courses_dictionary)
 
             self.courses_window.activate_menu.connect(self.activate_menu)
             self.courses_window.course_added.connect(self.course_added)

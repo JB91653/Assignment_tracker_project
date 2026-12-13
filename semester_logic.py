@@ -16,6 +16,7 @@ class Semester(QtWidgets.QMainWindow, Ui_Semester):
     def __init__(self):
         super().__init__()
         self.setupUi(self)
+
         self.setFixedSize(self.size())
 
         self.label_semester_error.hide()

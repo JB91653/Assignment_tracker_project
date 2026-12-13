@@ -1,5 +1,3 @@
-import sys
-import csv
 from PyQt6 import QtCore, QtWidgets
 from courses_gui import Ui_Courses
 from typing import TypedDict
@@ -23,7 +21,7 @@ class Courses(QtWidgets.QMainWindow, Ui_Courses):
     activate_menu = QtCore.pyqtSignal(bool)
     courses_window_closed = QtCore.pyqtSignal()
 
-    def __init__(self):
+    def __init__(self, courses_dictionary:dict[int, str]) -> None:
         super().__init__()
         self.setupUi(self)
         self.setFixedSize(self.size())
@@ -94,12 +92,22 @@ class Courses(QtWidgets.QMainWindow, Ui_Courses):
         elif self.comboBox_course_initial.currentIndex() == 3:
             self.stackedWidget.setCurrentIndex(4)
 
-    def save_new_course(self) -> None:
+    def save_new_course(self, courses_dictionary:dict[int, str]) -> None:
         """
         This function saves the new course information to the course database.
         """
+        courses_dictionary = courses_dictionary
+
         if self.lineEdit_add_course_name.text().strip() == "":
             self.label_add_course_error.show()
+            self.lineEdit_add_course_name.clear()
+            self.lineEdit_add_course_name.setFocus()
+
+        elif self.lineEdit_add_course_name.text().strip() not in courses_dictionary.values():
+            self.lineEdit_add_course_name.clear()
+            self.label_add_course_error.setText("Course already exists.")
+            self.label_add_course_error.show()
+
         else:
             self.course_id += 1
             self.num_courses += 1
@@ -117,7 +125,7 @@ class Courses(QtWidgets.QMainWindow, Ui_Courses):
             if self.num_courses == 1:
                 self.activate_menu.emit(True)
 
-    # def activate_main_window_menu(self):
+    # def activate_main_window_menu(self): ]
     #         self.activate_menu.emit()
 
     def continue_modify_course(self, course_directory: dict[int, Course_Record]) -> None:

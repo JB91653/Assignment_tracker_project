@@ -1,18 +1,8 @@
-from PyQt6.QtWidgets import QApplication, QMainWindow
+from PyQt6.QtWidgets import QApplication
 import sys
 from main_logic import Logic
 
-# Grade Book v1.0
-
-class MainWindow(QMainWindow):
-    """
-    This class represents the main window of the program.
-    """
-    def __init__(self) -> None:
-        super().__init__()
-
-        self.ui = Logic()
-        self.ui.setupUi(self)
+# Assignment Tracker v1.0
 
 if __name__ == '__main__':
     app = QApplication(sys.argv)
